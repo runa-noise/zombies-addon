@@ -32,6 +32,9 @@ public abstract class MixinRenderPlayer {
 
         try {
             if (!ZAConfig.INSTANCE.getPv().getFastSemiPv()) {
+                pv.setPass(3);
+                doRender(entity, x, y, z, entityYaw, partialTicks);
+
                 pv.setPass(1);
                 GlStateManager.colorMask(false, false, false, false);
                 doRender(entity, x, y, z, entityYaw, partialTicks);
