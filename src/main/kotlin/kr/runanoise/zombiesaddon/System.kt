@@ -4,6 +4,7 @@ import kr.runanoise.zombiesaddon.config.ZAConfig
 import kr.runanoise.zombiesaddon.enums.Difficulty
 import kr.runanoise.zombiesaddon.events.LastClientTickEvent
 import kr.runanoise.zombiesaddon.game.GameManager
+import kr.runanoise.zombiesaddon.hudeditor.HudManager
 import kr.runanoise.zombiesaddon.modules.AutoRejoin
 import kr.runanoise.zombiesaddon.modules.BlockAlarm
 import kr.runanoise.zombiesaddon.modules.PlayerVisibility
@@ -24,24 +25,27 @@ object System {
 
     @SubscribeEvent
     fun onRender(@Suppress("unused") event: RenderGameOverlayEvent.Text) {
-        var i = 1
-
         val color = when {
             ZombiesAddon.instance.debug -> 0x55ff55
             ZAConfig.general.speedrunMode -> 0x55ffff
             else -> 0xffff55
         }
         var str = "$NAME v$VERSION"
-        fr.drawStringWithShadow(str, HudUtils.getModNameStrX(str), HudUtils.getModNameStrY(), color)
+        fr.drawStringWithShadow(str, HudManager.getModNameX(), HudManager.getModNameY(), color)
+
+        var count = 0
+        if (ZAConfig.pv.displayText) count++
+        if (ZAConfig.blockAlarm.displayText) count++
+        if (ZAConfig.autoRejoin.displayText) count++
 
         str = "Player Visibility: ${if (PlayerVisibility.isEnable()) "§aon" else "§coff"}"
-        if (ZAConfig.pv.displayText) fr.drawStringWithShadow(str, HudUtils.getToggleTextStrX(str), HudUtils.getToggleTextStrY(i++), 0xffff55)
+        if (ZAConfig.pv.displayText) fr.drawStringWithShadow(str, HudManager.getToggleTextX(str), HudManager.getToggleTextY(count), 0xffff55)
 
         str = "Block Alarm: ${if (BlockAlarm.isEnable()) "§aon" else "§coff"}"
-        if (ZAConfig.blockAlarm.displayText) fr.drawStringWithShadow(str, HudUtils.getToggleTextStrX(str), HudUtils.getToggleTextStrY(i++), 0xffff55)
+        if (ZAConfig.blockAlarm.displayText) fr.drawStringWithShadow(str, HudManager.getToggleTextX(str), HudManager.getToggleTextY(count) + fr.FONT_HEIGHT, 0xffff55)
 
         str = "Auto Rejoin: ${if (AutoRejoin.isEnable()) "§aon" else "§coff"}"
-        if (ZAConfig.autoRejoin.displayText) fr.drawStringWithShadow(str, HudUtils.getToggleTextStrX(str), HudUtils.getToggleTextStrY(i), 0xffff55)
+        if (ZAConfig.autoRejoin.displayText) fr.drawStringWithShadow(str, HudManager.getToggleTextX(str), HudManager.getToggleTextY(count) + fr.FONT_HEIGHT * 2, 0xffff55)
     }
 
     @SubscribeEvent

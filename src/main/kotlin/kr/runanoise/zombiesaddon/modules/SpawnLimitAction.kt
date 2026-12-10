@@ -5,6 +5,7 @@ import kr.runanoise.zombiesaddon.data.Room
 import kr.runanoise.zombiesaddon.enums.ZombiesMap
 import kr.runanoise.zombiesaddon.events.GameEndEvent
 import kr.runanoise.zombiesaddon.events.RoundStartEvent
+import kr.runanoise.zombiesaddon.hudeditor.HudManager
 import kr.runanoise.zombiesaddon.utils.JsonLoader
 import kr.runanoise.zombiesaddon.utils.addTranslatedChat
 import kr.runanoise.zombiesaddon.utils.fr
@@ -15,11 +16,11 @@ import kotlin.math.pow
 object SlaHandler: AlwaysEnableModule("Spawn Limit Action") {
     override fun onRender(event: RenderGameOverlayEvent.Text) {
         Sla.sla?.refresh() ?: return
-        val rooms = Sla.sla?.rooms ?: return
+        val rooms = Sla.sla?.rooms?.filter { ZAConfig.sla.showInactiveWindows || it.activeWindows > 0 } ?: return
         var y = 0
         for (room in rooms) {
-            if (!ZAConfig.sla.showInactiveWindows && room.activeWindows == 0) continue
-            fr.drawStringWithShadow(room.toString(), 1f, 1f + fr.FONT_HEIGHT * y++, 0xffffff)
+            val text = room.toString()
+            fr.drawStringWithShadow(text, HudManager.getSlaX(text), HudManager.getSlaY(rooms.size) + fr.FONT_HEIGHT * y++, 0xffffff)
         }
     }
 

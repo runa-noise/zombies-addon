@@ -6,6 +6,7 @@ import kr.runanoise.zombiesaddon.data.ServerNumber
 import kr.runanoise.zombiesaddon.enums.ZombiesMap
 import kr.runanoise.zombiesaddon.events.*
 import kr.runanoise.zombiesaddon.game.GameManager
+import kr.runanoise.zombiesaddon.hudeditor.HudManager
 import kr.runanoise.zombiesaddon.utils.*
 import net.minecraft.entity.item.EntityArmorStand
 import net.minecraft.entity.player.EntityPlayer
@@ -52,146 +53,91 @@ object PowerupPatterns: Module("Powerup Patterns") {
         if (isNotPlayZombies()) return
         val game = GameManager.game ?: return
         val fields = fieldsStorage[game.serverNumber] ?: return
-        drawTimers(fields)
-        drawPatterns(fields)
-    }
-
-    private fun drawTimers(fields: FieldsStorage) {
-        if (fields.insTimer) {
-            val timer = ManualTimer.ins.timer
-            val second = timer / 20
-            val timerText = String.format("%02d", second)
-
-            val str = "${getTranslatedString("zombiesaddon.game.ins")}: §f${timerText}s"
-            fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(1), 0xffffff)
-            if (timer <= 0) fields.insTimer = false
-        }
-        if (fields.maxTimer) {
-            val timer = ManualTimer.max.timer
-            val second = timer / 20
-            val timerText = String.format("%02d", second)
-
-            val str = "${getTranslatedString("zombiesaddon.game.max")}: §f${timerText}s"
-            fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(2), 0xffffff)
-            if (timer <= 0) fields.maxTimer = false
-        }
-        if (fields.ssTimer) {
-            val timer = ManualTimer.ss.timer
-            val second = timer / 20
-            val timerText = String.format("%02d", second)
-
-            val str = "${getTranslatedString("zombiesaddon.game.ss")}: §f${timerText}s"
-            fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(3), 0xffffff)
-            if (timer <= 0) fields.ssTimer = false
-        }
-        if (fields.dgTimer) {
-            val timer = ManualTimer.dg.timer
-            val second = timer / 20
-            val timerText = String.format("%02d", second)
-
-            val str = "${getTranslatedString("zombiesaddon.game.dg")}: §f${timerText}s"
-            fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(4), 0xffffff)
-            if (timer <= 0) fields.dgTimer = false
-        }
-        if (fields.carTimer) {
-            val timer = ManualTimer.car.timer
-            val second = timer / 20
-            val timerText = String.format("%02d", second)
-
-            val str = "${getTranslatedString("zombiesaddon.game.car")}: §f${timerText}s"
-            fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(5), 0xffffff)
-            if (timer <= 0) fields.carTimer = false
-        }
-        if (fields.bgTimer) {
-            val timer = ManualTimer.bg.timer
-            val second = timer / 20
-            val timerText = String.format("%02d", second)
-
-            val str = "${getTranslatedString("zombiesaddon.game.bg")}: §f${timerText}s"
-            fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(6), 0xffffff)
-            if (timer <= 0) fields.bgTimer = false
-        }
-    }
-
-    private fun drawPatterns(fields: FieldsStorage) {
-        val game = GameManager.game ?: return
         val round = if (game.gameEnd) 0 else game.round
-        val map = game.gameMode.map
+        val lines = buildLines(fields, round, game.gameMode.map)
+        if (lines.isEmpty()) return
 
-        if (fields.insPattern != 0) {
-            var patternRound = 0
-            if (fields.insPattern == 2) {
-                for (i in insPatternArr1) if (round <= i) {
-                    if (map == ZombiesMap.DEAD_END && i == 5) {
-                        patternRound = 8
-                        break
-                    }
-                    if (map != ZombiesMap.ALIEN_ARCADIUM && i == 20) {
-                        patternRound = 23
-                        break
-                    }
-                    patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawIns(fields, patternRound)
-            } else if (fields.insPattern == 3) {
-                for (i in insPatternArr2) if (round <= i) {
-                    if (map != ZombiesMap.ALIEN_ARCADIUM && i == 15) {
-                        patternRound = 18
-                        break
-                    }
-                    if (map != ZombiesMap.ALIEN_ARCADIUM || i != 24) patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawIns(fields, patternRound)
+        // 2. 블록의 맨 윗줄 Y를 구하고, 한 줄씩 아래로 그린다.
+        val top = HudManager.getPowY(lines.size)
+        lines.forEachIndexed { i, str ->
+            fr.drawStringWithShadow(str, HudManager.getPowX(str), top + fr.FONT_HEIGHT * i, 0xffffff)
+        }
+    }
+
+    private fun buildLines(fields: FieldsStorage, round: Int, map: ZombiesMap): List<String> {
+        val lines = mutableListOf<String>()
+
+        entryLine(
+            "zombiesaddon.game.ins", fields.insTimer, ManualTimer.ins.timer, { fields.insTimer = false },
+            insPatternRound(fields.insPattern, round, map)
+        )?.let { lines += it }
+        entryLine(
+            "zombiesaddon.game.max", fields.maxTimer, ManualTimer.max.timer, { fields.maxTimer = false },
+            maxPatternRound(fields.maxPattern, round, map)
+        )?.let { lines += it }
+        entryLine(
+            "zombiesaddon.game.ss", fields.ssTimer, ManualTimer.ss.timer, { fields.ssTimer = false },
+            ssPatternRound(fields.ssPattern, round)
+        )?.let { lines += it }
+        entryLine("zombiesaddon.game.dg", fields.dgTimer, ManualTimer.dg.timer, { fields.dgTimer = false }, 0)?.let { lines += it }
+        entryLine("zombiesaddon.game.car", fields.carTimer, ManualTimer.car.timer, { fields.carTimer = false }, 0)?.let { lines += it }
+        entryLine("zombiesaddon.game.bg", fields.bgTimer, ManualTimer.bg.timer, { fields.bgTimer = false }, 0)?.let { lines += it }
+
+        return lines
+    }
+
+    private fun entryLine(key: String, timerOn: Boolean, ticks: Int, onExpire: () -> Unit, patternRound: Int): String? {
+        if (timerOn) {
+            val timerText = String.format("%02d", ticks / 20)
+            val str = "${getTranslatedString(key)}: §f${timerText}s"
+            if (ticks <= 0) onExpire()
+            return str
+        }
+        if (patternRound != 0) return "${getTranslatedString(key)}§f: ${getTranslatedString("zombiesaddon.game.round", true, patternRound)}"
+        return null
+    }
+
+    private fun insPatternRound(pattern: Int, round: Int, map: ZombiesMap): Int {
+        if (pattern == 2) {
+            for (i in insPatternArr1) if (round <= i) {
+                if (map == ZombiesMap.DEAD_END && i == 5) return 8
+                if (map != ZombiesMap.ALIEN_ARCADIUM && i == 20) return 23
+                return i
+            }
+        } else if (pattern == 3) {
+            for (i in insPatternArr2) if (round <= i) {
+                if (map != ZombiesMap.ALIEN_ARCADIUM && i == 15) return 18
+                return if (map != ZombiesMap.ALIEN_ARCADIUM || i != 24) i else 0
             }
         }
+        return 0
+    }
 
-        if (fields.maxPattern != 0) {
-            var patternRound = 0
-            if (fields.maxPattern == 2) {
-                for (i in maxPatternArr1) if (round <= i) {
-                    if (map == ZombiesMap.DEAD_END && i == 5) {
-                        patternRound = 8
-                        break
-                    }
-                    if (map != ZombiesMap.ALIEN_ARCADIUM && i > 30) break
-                    patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawMax(fields, patternRound)
-            } else if (fields.maxPattern == 3) {
-                for (i in maxPatternArr2) if (round <= i) {
-                    if (map != ZombiesMap.ALIEN_ARCADIUM && i > 30) break
-                    patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawMax(fields, patternRound)
+    private fun maxPatternRound(pattern: Int, round: Int, map: ZombiesMap): Int {
+        if (pattern == 2) {
+            for (i in maxPatternArr1) if (round <= i) {
+                if (map == ZombiesMap.DEAD_END && i == 5) return 8
+                if (map != ZombiesMap.ALIEN_ARCADIUM && i > 30) return 0
+                return i
+            }
+        } else if (pattern == 3) {
+            for (i in maxPatternArr2) if (round <= i) {
+                if (map != ZombiesMap.ALIEN_ARCADIUM && i > 30) return 0
+                return i
             }
         }
+        return 0
+    }
 
-        if (fields.ssPattern != 0) {
-            var patternRound = 0
-            if (fields.ssPattern == 5) {
-                for (i in ssPatternArr1) if (round <= i) {
-                    patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawSs(fields, patternRound)
-            } else if (fields.ssPattern == 6) {
-                for (i in ssPatternArr2) if (round <= i) {
-                    patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawSs(fields, patternRound)
-            } else if (fields.ssPattern == 7) {
-                for (i in ssPatternArr3) if (round <= i) {
-                    patternRound = i
-                    break
-                }
-                if (patternRound != 0) drawSs(fields, patternRound)
-            }
+    private fun ssPatternRound(pattern: Int, round: Int): Int {
+        val arr = when (pattern) {
+            5 -> ssPatternArr1
+            6 -> ssPatternArr2
+            7 -> ssPatternArr3
+            else -> return 0
         }
+        for (i in arr) if (round <= i) return i
+        return 0
     }
 
     override fun onLastTick(event: LastClientTickEvent) {
@@ -252,24 +198,6 @@ object PowerupPatterns: Module("Powerup Patterns") {
                 in bg -> fields.spawnedEntities += entity
             }
         }
-    }
-
-    private fun drawIns(fields: FieldsStorage, pattern: Int) {
-        if (fields.insTimer) return
-        val str = "${getTranslatedString("zombiesaddon.game.ins")}§f: ${getTranslatedString("zombiesaddon.game.round", true, pattern)}"
-        fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(1), 0xffffff)
-    }
-
-    private fun drawMax(fields: FieldsStorage, pattern: Int) {
-        if (fields.maxTimer) return
-        val str = "${getTranslatedString("zombiesaddon.game.max")}§f: ${getTranslatedString("zombiesaddon.game.round", true, pattern)}"
-        fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(2), 0xffffff)
-    }
-
-    private fun drawSs(fields: FieldsStorage, pattern: Int) {
-        if (fields.ssTimer) return
-        val str = "${getTranslatedString("zombiesaddon.game.ss")}§f: ${getTranslatedString("zombiesaddon.game.round", true, pattern)}"
-        fr.drawStringWithShadow(str, HudUtils.getPowerupPatternsStrX(str), HudUtils.getPowerupPatternsStrY(3), 0xffffff)
     }
 
     override fun onGameEnd(event: GameEndEvent) {

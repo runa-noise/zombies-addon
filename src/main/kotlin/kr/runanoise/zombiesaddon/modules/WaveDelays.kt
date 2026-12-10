@@ -8,6 +8,7 @@ import kr.runanoise.zombiesaddon.enums.*
 import kr.runanoise.zombiesaddon.events.LastClientTickEvent
 import kr.runanoise.zombiesaddon.game.GameManager
 import kr.runanoise.zombiesaddon.game.TimerSource
+import kr.runanoise.zombiesaddon.hudeditor.HudManager
 import kr.runanoise.zombiesaddon.utils.*
 import net.minecraftforge.client.event.RenderGameOverlayEvent
 import net.minecraftforge.fml.common.gameevent.InputEvent.KeyInputEvent
@@ -54,7 +55,7 @@ object WaveDelays: Module("Wave Delays") {
             if (roundTicks >= waveTicks) {
                 if (ZAConfig.waveDelays.hidePassedWave && roundTicks > waveTicks) break
                 val str = "➤ ${ZAConfig.waveDelays.textStyle}"
-                fr.drawStringWithShadow("§5➤ ", HudUtils.getWaveDelaysStrX(str), HudUtils.getWaveDelaysStrY(size, i), 0)
+                fr.drawStringWithShadow("§5➤ ", HudManager.getWaveDelaysX(str), HudManager.getWaveDelaysY(size) + fr.FONT_HEIGHT * (size - i - 1), 0)
                 break
             }
         }
@@ -77,19 +78,18 @@ object WaveDelays: Module("Wave Delays") {
             }
 
             if (ZAConfig.waveDelays.highlightStyle == WDHighlightStyle.ZOMBIES_ADDON) {
-                if (roundTicks >= waveTicks + DESPAWN_TICK)
-                    fr.drawStringWithShadow("§c$waveText", HudUtils.getWaveDelaysStrX(waveText), HudUtils.getWaveDelaysStrY(size, i), 0)
-                else if (roundTicks >= waveTicks) if (roundTicks != waveTicks && ZAConfig.waveDelays.hidePassedWave) continue
-                    else fr.drawStringWithShadow("§a$waveText", HudUtils.getWaveDelaysStrX(waveText), HudUtils.getWaveDelaysStrY(size, i), 0)
-                else if (roundTicks > waveTicks - 60)
-                    fr.drawStringWithShadow("§e$waveText", HudUtils.getWaveDelaysStrX(waveText), HudUtils.getWaveDelaysStrY(size, i), 0)
-                else
-                    fr.drawStringWithShadow("§8$waveText", HudUtils.getWaveDelaysStrX(waveText), HudUtils.getWaveDelaysStrY(size, i), 0)
+                val text = when {
+                    roundTicks >= waveTicks + DESPAWN_TICK -> "§c$waveText"
+                    roundTicks >= waveTicks -> if (roundTicks != waveTicks && ZAConfig.waveDelays.hidePassedWave) continue else "§a$waveText"
+                    roundTicks > waveTicks - 60 -> "§e$waveText"
+                    else -> "§8$waveText"
+                }
+                fr.drawStringWithShadow(text, HudManager.getWaveDelaysX(text), HudManager.getWaveDelaysY(size) + fr.FONT_HEIGHT * i, 0)
 
                 drawPrefixes(waveText, wave, i, size)
             } else if (ZAConfig.waveDelays.highlightStyle == WDHighlightStyle.ZOMBIES_UTILS) {
-                faded = if (roundTicks > waveTicks) if (!ZAConfig.waveDelays.hidePassedWave) true else continue else false
-                fr.drawStringWithShadow(if (faded) "§8$waveText" else color + waveText, HudUtils.getWaveDelaysStrX(waveText), HudUtils.getWaveDelaysStrY(size, i), 0)
+                faded = roundTicks > waveTicks && if (!ZAConfig.waveDelays.hidePassedWave) true else continue
+                fr.drawStringWithShadow(if (faded) "§8$waveText" else color + waveText, HudManager.getWaveDelaysX(waveText), HudManager.getWaveDelaysY(size) + fr.FONT_HEIGHT * i, 0)
 
                 drawPrefixes(waveText, wave, i, size, faded)
                 if (!faded) color = "§7"
@@ -99,12 +99,12 @@ object WaveDelays: Module("Wave Delays") {
 
     private fun drawPrefixes(waveText: String, wave: Wave, i: Int, length: Int, faded: Boolean = false) {
         if (!ZAConfig.waveDelays.prefix) return
-        var width = HudUtils.getWaveDelaysStrX("➤ $waveText")
+        var width = HudManager.getWaveDelaysX("➤ $waveText")
         for (prefix in wave.prefixes) {
             if (ZAConfig.waveDelays.bossColor && (prefix == Prefix.BOSS || prefix == Prefix.GIANT || prefix == Prefix.OLD_ONE)) continue
             val prefixStr = "${prefix.prefix} "
             width -= fr.getStringWidth(prefixStr)
-            fr.drawStringWithShadow(prefixStr, width, HudUtils.getWaveDelaysStrY(length, i), if (faded) prefix.fadedColor else prefix.color)
+            fr.drawStringWithShadow(prefixStr, width, HudManager.getWaveDelaysY(length) + fr.FONT_HEIGHT * i, if (faded) prefix.fadedColor else prefix.color)
         }
     }
 

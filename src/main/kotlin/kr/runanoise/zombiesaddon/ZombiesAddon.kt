@@ -8,6 +8,7 @@ import kr.runanoise.zombiesaddon.data.CustomPlaySound
 import kr.runanoise.zombiesaddon.data.CustomPlaySoundLoader
 import kr.runanoise.zombiesaddon.enums.SegFileMode
 import kr.runanoise.zombiesaddon.events.LastClientTickEvent
+import kr.runanoise.zombiesaddon.hudeditor.HudManager
 import kr.runanoise.zombiesaddon.modules.*
 import kr.runanoise.zombiesaddon.update.UpdateChecker
 import kr.runanoise.zombiesaddon.update.UpdateCheckerHandler
@@ -73,6 +74,7 @@ class ZombiesAddon {
     @Mod.EventHandler
     fun postInit(@Suppress("unused") event: FMLPostInitializationEvent) {
         logger.info("postInit 시작.")
+        HudManager.reload()
         removeSegFile()
 
         if (Loader.isModLoaded("showspawntime")) {

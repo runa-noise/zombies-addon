@@ -14,8 +14,8 @@ class HudElement(
     val width: Int,
     val height: Int,
     val defaultAnchor: HudAnchor,
-    val defaultX: Int,
-    val defaultY: Int,
+    val defaultX: () -> Int,
+    val defaultY: () -> Int,
 ) {
     var anchor = anchor
         get() = if (x < 0 && y < 0) defaultAnchor else field
@@ -34,10 +34,10 @@ class HudElement(
     private val maxTop get() = maxOf(getY() - height, 0)
 
     val absoluteX
-        get() = if (x < 0) defaultX
+        get() = if (x < 0) defaultX()
         else ((if (anchor.right) 1.0 - x else x) * maxLeft).toInt().coerceIn(0, maxLeft)
     val absoluteY
-        get() = if (y < 0) defaultY
+        get() = if (y < 0) defaultY()
         else ((if (anchor.bottom) 1.0 - y else y) * maxTop).toInt().coerceIn(0, maxTop)
 
     fun isMouseHover(mouseX: Int, mouseY: Int) =

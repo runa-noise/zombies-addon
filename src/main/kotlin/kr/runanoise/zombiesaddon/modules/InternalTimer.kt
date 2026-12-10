@@ -3,7 +3,7 @@ package kr.runanoise.zombiesaddon.modules
 import kr.runanoise.zombiesaddon.config.ZAConfig
 import kr.runanoise.zombiesaddon.enums.ITTextStyle
 import kr.runanoise.zombiesaddon.game.GameManager
-import kr.runanoise.zombiesaddon.utils.HudUtils
+import kr.runanoise.zombiesaddon.hudeditor.HudManager
 import kr.runanoise.zombiesaddon.utils.fr
 import kr.runanoise.zombiesaddon.utils.isNotPlayZombies
 import net.minecraftforge.client.event.RenderGameOverlayEvent
@@ -24,7 +24,7 @@ object InternalTimer: Module("Internal Timer") {
             ITTextStyle.DETAILS -> String.format("%d:%02d.%02d", minutesPart, secondsPart, hundredthSecondsPart)
             ITTextStyle.SST -> String.format("%02d:%02d", minutesPart, secondsPart)
         }
-        fr.drawStringWithShadow(timer, HudUtils.getAutoSplitsStrX(timer), HudUtils.getAutoSplitsStrY(), 0xffffff)
+        fr.drawStringWithShadow(timer, HudManager.getInternalTimerX(timer), HudManager.getInternalTimerY(), 0xffffff)
     }
 
     override fun isEnable() = ZAConfig.internalTimer.enable

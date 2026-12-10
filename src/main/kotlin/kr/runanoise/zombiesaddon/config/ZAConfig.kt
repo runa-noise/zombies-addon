@@ -52,17 +52,6 @@ object ZAConfig {
         otherMods.sync(config)
 
         hud.sync()
-
-//        HudUtils.autoSplitsX = config.get("HUD", "autoSplitsX", -1.0).double
-//        HudUtils.autoSplitsY = config.get("HUD", "autoSplitsY", -1.0).double
-//        HudUtils.waveDelaysX = config.get("HUD", "waveDelaysX", -1.0).double
-//        HudUtils.waveDelaysY = config.get("HUD", "waveDelaysY", -1.0).double
-//        HudUtils.powerupPatternsX = config.get("HUD", "powerupPatternsX", -1.0).double
-//        HudUtils.powerupPatternsY = config.get("HUD", "powerupPatternsY", -1.0).double
-//        HudUtils.modNameX = config.get("HUD", "modNameX", -1.0).double
-//        HudUtils.modNameY = config.get("HUD", "modNameY", -1.0).double
-//        HudUtils.toggleTextX = config.get("HUD", "toggleTextX", -1.0).double
-//        HudUtils.toggleTextY = config.get("HUD", "toggleTextY", -1.0).double
     }
 
     fun save() {

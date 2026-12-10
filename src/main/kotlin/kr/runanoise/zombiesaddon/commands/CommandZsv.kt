@@ -33,7 +33,7 @@ object CommandZsv: CustomCommandBase() {
 
         Thread {
             try {
-                val list = mutableListOf("")
+                val list = mutableListOf<String>()
                 val url = URL(args[0])
                 val connection = (url.openConnection() as HttpURLConnection).apply {
                     setRequestProperty("User-Agent", "ZombiesAddon/$VERSION (+https://github.com/runa-noise/zombies-addon)")
