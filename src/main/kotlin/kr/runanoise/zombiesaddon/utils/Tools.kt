@@ -61,11 +61,11 @@ fun getTranslatedString(key: String, withColor: Boolean = true, vararg any: Any)
 }
 
 // 화면 관련 함수
-fun getX(): Float = ScaledResolution(mc).scaledWidth.toFloat()
-fun getX(text: String): Float = getX() - fr.getStringWidth(text) - 1
+fun getX() = ScaledResolution(mc).scaledWidth
+fun getX(text: String) = getX() - fr.getStringWidth(text) - 1
 
-fun getY(): Float = ScaledResolution(mc).scaledHeight.toFloat()
-fun getYFont(): Float = getY() - fr.FONT_HEIGHT - 1
+fun getY() = ScaledResolution(mc).scaledHeight
+fun getYFont() = getY() - fr.FONT_HEIGHT - 1
 
 // 상태 관련 함수
 fun isDisable() = !ZAConfig.general.enableMod
@@ -85,8 +85,7 @@ fun isPracticeLobby(): Boolean {
     if (!isPractice()) return false
     val world = mc.theWorld
     val pos = BlockPos(0, 44, 0)
-    if (!world.isBlockLoaded(pos)) return false
-    return world.getBlockState(pos).block.unlocalizedName == "tile.glass"
+    return world.isBlockLoaded(pos) && world.getBlockState(pos).block.unlocalizedName == "tile.glass"
 }
 
 fun isNotPlayZombies(): Boolean {
@@ -120,7 +119,7 @@ fun getMap(): ZombiesMap? {
 fun getDifficulty(): Difficulty? {
     if (ZombiesAddon.instance.debug) return CommandZaDebug.gameMode.difficulty
     if (isNotPlayZombies()) return null
-    val line = Scoreboard.lines.getOrNull(10) ?: return null
+    val line = Scoreboard.lines.let { it.getOrNull(it.size - 5) } ?: return null
     return when {
         "Normal" in line -> Difficulty.NORMAL
         "Hard" in line -> Difficulty.HARD

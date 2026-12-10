@@ -28,7 +28,7 @@ object BlockAlarm: ToggleableModule("Block Alarm", ZAConfig.blockAlarm.default) 
 
         GL11.glPushMatrix()
         GL11.glScalef(7.0f, 7.0f, 7.0f)
-        fr.drawStringWithShadow("BLOCK", (getX() + fr.getStringWidth("BLOCK")) / 14, (getY() / 2 - fr.FONT_HEIGHT) / 7, 0xaa0000)
+        fr.drawStringWithShadow("BLOCK", (getX() + fr.getStringWidth("BLOCK")) / 14f, (getY() / 2f - fr.FONT_HEIGHT) / 7, 0xaa0000)
         GL11.glPopMatrix()
     }
 }

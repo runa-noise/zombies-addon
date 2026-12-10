@@ -32,8 +32,8 @@ object ConfigGui: GuiScreen() {
         val widthPowerupPatterns = fr.getStringWidth("Shopping Spree: Round 105")
         val widthModName = fr.getStringWidth("$NAME v$VERSION")
         val widthToggleText = fr.getStringWidth("Player Visibility: off")
-        val x = getX().toInt() / 2 - 82
-        val y = getY().toInt() - 25
+        val x = getX() / 2 - 82
+        val y = getY() - 25
         buttonList.add(GuiButton(1, x, y, 80, 20, getTranslatedString("gui.done")))
         buttonList.add(GuiButton(2, x + 85, y, 80, 20, getTranslatedString("zombiesaddon.gui.reset")))
         boxes.clear()
@@ -49,9 +49,9 @@ object ConfigGui: GuiScreen() {
 
         for (box in boxes) box.draw()
 
-        fr.drawStringWithShadow(NAME, (getX(NAME) + 1) / 2, 10f, 0xffffff)
+        fr.drawStringWithShadow(NAME, (getX(NAME) + 1) / 2f, 10f, 0xffffff)
         val str = getTranslatedString("zombiesaddon.gui.comment")
-        fr.drawStringWithShadow(str, (getX(str) + 1) / 2, height / 2f, 0xffffff)
+        fr.drawStringWithShadow(str, (getX(str) + 1) / 2f, height / 2f, 0xffffff)
         super.drawScreen(mouseX, mouseY, partialTicks)
     }
 

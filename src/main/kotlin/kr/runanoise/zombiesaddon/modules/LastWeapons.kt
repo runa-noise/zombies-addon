@@ -30,8 +30,8 @@ object LastWeapons: Module("Last Weapons") {
 
         if (isWork) {
             val renderItem = mc.renderItem
-            var x = (getX() / 2 - 88).toInt()
-            var y = (getY() - 19).toInt()
+            var x = (getX() / 2 - 88)
+            var y = (getY() - 19)
 
             GlStateManager.pushAttrib()
 
@@ -65,8 +65,8 @@ object LastWeapons: Module("Last Weapons") {
             GlStateManager.popAttrib()
 
             if (ZAConfig.lw.displayArmors) {
-                x = (getX() / 2 + 12).toInt()
-                y = (getY() - 60).toInt()
+                x = (getX() / 2 + 12)
+                y = (getY() - 60)
 
                 for (i in 0..3) {
                     renderItem.renderItemAndEffectIntoGUI(armors[3-i], x + 20 * i, y)

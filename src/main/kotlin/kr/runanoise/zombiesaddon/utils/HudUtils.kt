@@ -82,27 +82,27 @@ object HudUtils {
     private val regex1 = Regex("^W[1-9]:? \\d+:\\d{2}\\.\\d$")
     private val regex2 = Regex("^W[1-9]:? \\d{2}:\\d{2}$")
 
-    fun getAutoSplitsStrX(str: String): Float = if (_autoSplitsX < 0) getX(str) else autoSplitsX.toFloat() * getX()
-    fun getAutoSplitsStrY(): Float = if (_autoSplitsY < 0) getYFont() else autoSplitsY.toFloat() * getY()
+    fun getAutoSplitsStrX(str: String) = (if (_autoSplitsX < 0) getX(str) else autoSplitsX * getX()).toFloat()
+    fun getAutoSplitsStrY() = (if (_autoSplitsY < 0) getYFont() else autoSplitsY * getY()).toFloat()
 
     fun getWaveDelaysStrX(str: String): Float {
         val noColor = str.withoutColor()
         if (noColor.matches(regex1) || noColor.matches(regex2))
-            return if (_waveDelaysX < 0) getX(noColor) else waveDelaysX.toFloat() * getX() + fr.getStringWidth("➤ ")
-        return if (_waveDelaysX < 0) getX(noColor) else waveDelaysX.toFloat() * getX()
+            return (if (_waveDelaysX < 0) getX(noColor) else waveDelaysX * getX() + fr.getStringWidth("➤ ")).toFloat()
+        return (if (_waveDelaysX < 0) getX(noColor) else waveDelaysX * getX()).toFloat()
     }
-    fun getWaveDelaysStrY(length: Int, index: Int): Float = if (_waveDelaysY < 0) getYFont() - fr.FONT_HEIGHT * (length - index) else waveDelaysY.toFloat() * getY() + fr.FONT_HEIGHT * (8 - (length - index))
+    fun getWaveDelaysStrY(length: Int, index: Int) = (if (_waveDelaysY < 0) getYFont() - fr.FONT_HEIGHT * (length - index) else waveDelaysY * getY() + fr.FONT_HEIGHT * (8 - (length - index))).toFloat()
 
-    fun getPowerupPatternsStrX(str: String): Float = if (_powerupPatternsX < 0) getX(str)
-    else if (_powerupPatternsY < 0.5 - fr.getStringWidth("Shopping Spree: Round 105") / 2 / getX()) powerupPatternsX.toFloat() * getX()
-    else (powerupPatternsX * getX() + fr.getStringWidth("Shopping Spree: Round 105") - fr.getStringWidth(str)).toFloat()
-    fun getPowerupPatternsStrY(i: Int): Float = if (_powerupPatternsY < 0) getYFont() - fr.FONT_HEIGHT * (15 - i) else powerupPatternsY.toFloat() * getY() + fr.FONT_HEIGHT * (i - 1)
+    fun getPowerupPatternsStrX(str: String) = (if (_powerupPatternsX < 0) getX(str)
+    else if (_powerupPatternsY < 0.5 - fr.getStringWidth("Shopping Spree: Round 105") / 2 / getX()) powerupPatternsX * getX()
+    else (powerupPatternsX * getX() + fr.getStringWidth("Shopping Spree: Round 105") - fr.getStringWidth(str))).toFloat()
+    fun getPowerupPatternsStrY(i: Int) = (if (_powerupPatternsY < 0) getYFont() - fr.FONT_HEIGHT * (15 - i) else powerupPatternsY * getY() + fr.FONT_HEIGHT * (i - 1)).toFloat()
 
-    fun getModNameStrX(str: String): Float = if (_modNameX < 0) getX(str) else modNameX.toFloat() * getX()
-    fun getModNameStrY(): Float = if (_modNameY < 0) 1f else modNameY.toFloat() * getY()
+    fun getModNameStrX(str: String) = (if (_modNameX < 0) getX(str) else modNameX * getX()).toFloat()
+    fun getModNameStrY() = if (_modNameY < 0) 1f else modNameY.toFloat() * getY()
 
-    fun getToggleTextStrX(str: String): Float = if (_toggleTextX < 0) getX(str)
-    else if (_toggleTextX < 0.5 - fr.getStringWidth("Player Visibility: off") / 2 / getX()) toggleTextX.toFloat() * getX()
-    else (toggleTextX * getX() + fr.getStringWidth("Player Visibility: off") - fr.getStringWidth(str)).toFloat()
-    fun getToggleTextStrY(i: Int): Float = if (_toggleTextY < 0) fr.FONT_HEIGHT * i + 1f else toggleTextY.toFloat() * getY() + fr.FONT_HEIGHT * (i - 1)
+    fun getToggleTextStrX(str: String) = (if (_toggleTextX < 0) getX(str)
+    else if (_toggleTextX < 0.5 - fr.getStringWidth("Player Visibility: off") / 2 / getX()) toggleTextX * getX()
+    else (toggleTextX * getX() + fr.getStringWidth("Player Visibility: off") - fr.getStringWidth(str))).toFloat()
+    fun getToggleTextStrY(i: Int) = if (_toggleTextY < 0) fr.FONT_HEIGHT * i + 1f else toggleTextY.toFloat() * getY() + fr.FONT_HEIGHT * (i - 1)
 }
