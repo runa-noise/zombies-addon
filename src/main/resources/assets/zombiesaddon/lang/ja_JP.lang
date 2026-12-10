@@ -91,12 +91,10 @@ zombiesaddon.modules.recorder.helicopter=§7ヘリコプター§eが%s§eに呼�
 zombiesaddon.modules.recorder.helicopter.comment=§8§oこの記録はまだ保存されません。
 zombiesaddon.modules.recorder.escape=%s§eにヘリコプターで脱出しました！ (§cラウンド %s§e)
 
-zombiesaddon.gui.reset=リセット
-zombiesaddon.gui.comment=現在のHUD位置設定を保存するには「完了」をクリックしてください。
-
-zombiesaddon.gui.detectedUnlegitMods.title=Unlegit Mod を検出しました
-zombiesaddon.gui.detectedUnlegitMods.list=Unlegit Mod:
-zombiesaddon.gui.detectedUnlegitMods.button.remove=Unlegit Modを削除
+zombiesaddon.gui.reset.all=すべてリセット
+zombiesaddon.gui.reset.item=項目をリセット
+zombiesaddon.gui.anchor=アンカー
+zombiesaddon.gui.hint=クリック：選択 / ドラッグ：移動 / 矢印キー：1px
 
 zombiesaddon.gui.downloadWaiting.title=ダウンロード中…
 zombiesaddon.gui.downloadWaiting.failed=アップデートのダウンロードに失敗しました。

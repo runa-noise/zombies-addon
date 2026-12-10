@@ -91,12 +91,10 @@ zombiesaddon.modules.recorder.helicopter=§7Helicopter§e called at %s§e! (§cR
 zombiesaddon.modules.recorder.helicopter.comment=§8§oThis record is not yet saved.
 zombiesaddon.modules.recorder.escape=§eEscaped by helicopter at %s§e! (§cRound %s§e)
 
-zombiesaddon.gui.reset=Reset
-zombiesaddon.gui.comment=Click "Done" to save your current HUD position settings.
-
-zombiesaddon.gui.detectedUnlegitMods.title=Detected Unlegit Mods
-zombiesaddon.gui.detectedUnlegitMods.list=Unlegit Mods:
-zombiesaddon.gui.detectedUnlegitMods.button.remove=Remove Unlegit Mods
+zombiesaddon.gui.reset.all=Reset All
+zombiesaddon.gui.reset.item=Reset Item
+zombiesaddon.gui.anchor=Anchor
+zombiesaddon.gui.hint=Click: select / Drag: move / Arrow keys: 1px
 
 zombiesaddon.gui.downloadWaiting.title=Downloading...
 zombiesaddon.gui.downloadWaiting.failed=Failed download the update.

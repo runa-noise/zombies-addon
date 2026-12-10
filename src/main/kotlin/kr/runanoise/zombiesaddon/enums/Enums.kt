@@ -28,6 +28,23 @@ enum class Status {
     SURVIVE, REVIVE, DEAD, QUIT
 }
 
+enum class HudAnchor(val right: Boolean, val bottom: Boolean, val label: String) {
+    TOP_LEFT(false, false, "Top Left"),
+    TOP_RIGHT(true, false, "Top Right"),
+    BOTTOM_LEFT(false, true, "Bottom Left"),
+    BOTTOM_RIGHT(true, true, "Bottom Right");
+
+    fun next() = HudAnchor.entries[(ordinal + 1) % HudAnchor.entries.size]
+
+    fun withRight(right: Boolean) = of(right, bottom)
+    fun withBottom(bottom: Boolean) = of(right, bottom)
+
+    companion object {
+        fun fromText(text: String) = entries.firstOrNull { it.name == text } ?: TOP_LEFT
+        fun of(right: Boolean, bottom: Boolean) = entries.firstOrNull { it.right == right && it.bottom == bottom } ?: TOP_LEFT
+    }
+}
+
 enum class Language(val text: String) {
     AUTO("Auto"),
     KO_KR("한국어 (한국)"),

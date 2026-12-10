@@ -91,12 +91,10 @@ zombiesaddon.modules.recorder.helicopter=§7헬리콥터§e가 %s§e에 호출�
 zombiesaddon.modules.recorder.helicopter.comment=§8§o이 기록은 아직 저장되지 않습니다.
 zombiesaddon.modules.recorder.escape=%s§e에 헬리콥터로 탈출했습니다! (§c라운드 %s§e)
 
-zombiesaddon.gui.reset=재설정
-zombiesaddon.gui.comment=현재 HUD 위치 설정을 저장하려면 "완료"를 클릭하세요
-
-zombiesaddon.gui.detectedUnlegitMods.title=언레짓 모드 감지됨
-zombiesaddon.gui.detectedUnlegitMods.list=언레짓 모드:
-zombiesaddon.gui.detectedUnlegitMods.button.remove=언레짓 모드 삭제
+zombiesaddon.gui.reset.all=전체 재설정
+zombiesaddon.gui.reset.item=항목 재설정
+zombiesaddon.gui.anchor=기준점
+zombiesaddon.gui.hint=클릭: 선택 / 드래그: 이동 / 화살표 키: 1px
 
 zombiesaddon.gui.downloadWaiting.title=다운로드 중...
 zombiesaddon.gui.downloadWaiting.failed=업데이트를 다운로드하는데 실패했습니다.
