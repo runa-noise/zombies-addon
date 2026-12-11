@@ -12,8 +12,8 @@ zombiesaddon.key.textMacro=Text Macro
 
 zombiesaddon.key.insTimer=インスタキルのタイマー
 zombiesaddon.key.maxTimer=マックスアモのタイマー
-zombiesaddon.key.ssTimer=ショッピングスプリーのタイマー
 zombiesaddon.key.dgTimer=ダブルゴールドのタイマー
+zombiesaddon.key.ssTimer=ショッピングスプリーのタイマー
 zombiesaddon.key.carTimer=カーペンターのタイマー
 zombiesaddon.key.bgTimer=ボーナスゴールドのタイマー
 zombiesaddon.key.autoTimer=自動タイマー
@@ -30,7 +30,7 @@ zombiesaddon.message.failed.splitOrNew=§eZombies Addon：§cラウンドまた�
 
 zombiesaddon.commands.autosplits.usage=/autosplits <コマンド>
 
-zombiesaddon.commands.poweruppatterns.usage=/poweruppatterns <ins|max|ss|dg|car|bg> [reset|番号]
+zombiesaddon.commands.poweruppatterns.usage=/poweruppatterns <ins|max|dg|ss|car|bg> [reset|番号]
 zombiesaddon.commands.poweruppatterns.success.reset=§ePowerup Patterns：%s§eのパターンを§cリセット§eしました
 zombiesaddon.commands.poweruppatterns.success.set=§ePowerup Patterns：%s§eのパターンを§a%s§eに設定しました
 
@@ -110,8 +110,8 @@ zombiesaddon.gui.updateScreen.button.continue=続く
 zombiesaddon.game.round=ラウンド %s
 zombiesaddon.game.ins=§cインスタキル
 zombiesaddon.game.max=§9マックスアモ
-zombiesaddon.game.ss=§5ショッピングスプリー
 zombiesaddon.game.dg=§6ダブルゴールド
+zombiesaddon.game.ss=§5ショッピングスプリー
 zombiesaddon.game.car=§9カーペンター
 zombiesaddon.game.bg=§6ボーナスゴールド
 

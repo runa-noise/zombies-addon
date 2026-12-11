@@ -75,11 +75,11 @@ object PowerupPatterns: Module("Powerup Patterns") {
             "zombiesaddon.game.max", fields.maxTimer, ManualTimer.max.timer, { fields.maxTimer = false },
             maxPatternRound(fields.maxPattern, round, map)
         )?.let { lines += it }
+        entryLine("zombiesaddon.game.dg", fields.dgTimer, ManualTimer.dg.timer, { fields.dgTimer = false }, 0)?.let { lines += it }
         entryLine(
             "zombiesaddon.game.ss", fields.ssTimer, ManualTimer.ss.timer, { fields.ssTimer = false },
             ssPatternRound(fields.ssPattern, round)
         )?.let { lines += it }
-        entryLine("zombiesaddon.game.dg", fields.dgTimer, ManualTimer.dg.timer, { fields.dgTimer = false }, 0)?.let { lines += it }
         entryLine("zombiesaddon.game.car", fields.carTimer, ManualTimer.car.timer, { fields.carTimer = false }, 0)?.let { lines += it }
         entryLine("zombiesaddon.game.bg", fields.bgTimer, ManualTimer.bg.timer, { fields.bgTimer = false }, 0)?.let { lines += it }
 
@@ -178,6 +178,7 @@ object PowerupPatterns: Module("Powerup Patterns") {
                         break
                     }
                 }
+                in dg -> fields.spawnedEntities += entity
                 in ss -> {
                     fields.spawnedEntities += entity
                     for (i in ssPatternArr1) if (i == round) {
@@ -193,7 +194,6 @@ object PowerupPatterns: Module("Powerup Patterns") {
                         break
                     }
                 }
-                in dg -> fields.spawnedEntities += entity
                 in car -> fields.spawnedEntities += entity
                 in bg -> fields.spawnedEntities += entity
             }
@@ -204,8 +204,8 @@ object PowerupPatterns: Module("Powerup Patterns") {
         val fields = fieldsStorage[event.game.serverNumber] ?: return
         fields.insTimer = false
         fields.maxTimer = false
-        fields.ssTimer = false
         fields.dgTimer = false
+        fields.ssTimer = false
         fields.carTimer = false
         fields.bgTimer = false
     }
@@ -219,8 +219,8 @@ object PowerupPatterns: Module("Powerup Patterns") {
 
         if (KeyBindings.insTimer.isPressed) fields.insTimer = true
         if (KeyBindings.maxTimer.isPressed) fields.maxTimer = true
-        if (KeyBindings.ssTimer.isPressed) fields.ssTimer = true
         if (KeyBindings.dgTimer.isPressed) fields.dgTimer = true
+        if (KeyBindings.ssTimer.isPressed) fields.ssTimer = true
         if (KeyBindings.carTimer.isPressed) fields.carTimer = true
         if (KeyBindings.bgTimer.isPressed) fields.bgTimer = true
         if (KeyBindings.autoTimer.isPressed) autoTimer(fields)
@@ -229,8 +229,8 @@ object PowerupPatterns: Module("Powerup Patterns") {
     private fun resetKeys() {
         KeyBindings.insTimer.isPressed
         KeyBindings.maxTimer.isPressed
-        KeyBindings.ssTimer.isPressed
         KeyBindings.dgTimer.isPressed
+        KeyBindings.ssTimer.isPressed
         KeyBindings.carTimer.isPressed
         KeyBindings.bgTimer.isPressed
         KeyBindings.autoTimer.isPressed
@@ -256,12 +256,12 @@ object PowerupPatterns: Module("Powerup Patterns") {
                     fields.maxTimer = true
                     findEntity = true
                 }
-                in ss -> {
-                    fields.ssTimer = true
-                    findEntity = true
-                }
                 in dg -> {
                     fields.dgTimer = true
+                    findEntity = true
+                }
+                in ss -> {
+                    fields.ssTimer = true
                     findEntity = true
                 }
                 in car -> {
@@ -286,8 +286,8 @@ object PowerupPatterns: Module("Powerup Patterns") {
         when {
             message inContains ins -> fields.insTimer = false
             message inContains max -> fields.maxTimer = false
-            message inContains ss -> fields.ssTimer = false
             message inContains dg -> fields.dgTimer = false
+            message inContains ss -> fields.ssTimer = false
             message inContains car -> fields.carTimer = false
             message inContains bg -> fields.bgTimer = false
         }
@@ -325,20 +325,20 @@ object PowerupPatterns: Module("Powerup Patterns") {
                     addTranslatedChat("zombiesaddon.modules.powerupPatterns.timer", getTranslatedString("zombiesaddon.game.max"))
                 }
             }
-        var ssTimer = false
-            set(b) {
-                field = b
-                if (field) {
-                    ManualTimer.ss.runTimer()
-                    addTranslatedChat("zombiesaddon.modules.powerupPatterns.timer", getTranslatedString("zombiesaddon.game.ss"))
-                }
-            }
         var dgTimer = false
             set(b) {
                 field = b
                 if (field) {
                     ManualTimer.dg.runTimer()
                     addTranslatedChat("zombiesaddon.modules.powerupPatterns.timer", getTranslatedString("zombiesaddon.game.dg"))
+                }
+            }
+        var ssTimer = false
+            set(b) {
+                field = b
+                if (field) {
+                    ManualTimer.ss.runTimer()
+                    addTranslatedChat("zombiesaddon.modules.powerupPatterns.timer", getTranslatedString("zombiesaddon.game.ss"))
                 }
             }
         var carTimer = false
@@ -364,8 +364,8 @@ private class ManualTimer {
     companion object {
         val ins = ManualTimer()
         val max = ManualTimer()
-        val ss = ManualTimer()
         val dg = ManualTimer()
+        val ss = ManualTimer()
         val car = ManualTimer()
         val bg = ManualTimer()
     }

@@ -12,8 +12,8 @@ zombiesaddon.key.textMacro=Text Macro
 
 zombiesaddon.key.insTimer=Insta Kill Timer
 zombiesaddon.key.maxTimer=Max Ammo Timer
-zombiesaddon.key.ssTimer=Shopping Spree Timer
 zombiesaddon.key.dgTimer=Double Gold Timer
+zombiesaddon.key.ssTimer=Shopping Spree Timer
 zombiesaddon.key.carTimer=Carpenter Timer
 zombiesaddon.key.bgTimer=Bonus Gold Timer
 zombiesaddon.key.autoTimer=Auto Timer
@@ -30,7 +30,7 @@ zombiesaddon.message.failed.splitOrNew=§eZombies Addon: §cFailed to start game
 
 zombiesaddon.commands.autosplits.usage=/autosplits <command>
 
-zombiesaddon.commands.poweruppatterns.usage=/poweruppatterns <ins|max|ss|dg|car|bg> [reset|number]
+zombiesaddon.commands.poweruppatterns.usage=/poweruppatterns <ins|max|dg|ss|car|bg> [reset|number]
 zombiesaddon.commands.poweruppatterns.success.reset=§ePowerup Patterns: §cReset %s§e pattern
 zombiesaddon.commands.poweruppatterns.success.set=§ePowerup Patterns: Set %s§e pattern to §a%s
 
@@ -110,8 +110,8 @@ zombiesaddon.gui.updateScreen.button.continue=Continue
 zombiesaddon.game.round=Round %s
 zombiesaddon.game.ins=§cInsta Kill
 zombiesaddon.game.max=§9Max Ammo
-zombiesaddon.game.ss=§5Shopping Spree
 zombiesaddon.game.dg=§6Double Gold
+zombiesaddon.game.ss=§5Shopping Spree
 zombiesaddon.game.car=§9Carpenter
 zombiesaddon.game.bg=§6Bonus Gold
 

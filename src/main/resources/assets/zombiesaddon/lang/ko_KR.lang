@@ -12,8 +12,8 @@ zombiesaddon.key.textMacro=Text Macro
 
 zombiesaddon.key.insTimer=즉시 처치 타이머
 zombiesaddon.key.maxTimer=탄약 충전 타이머
-zombiesaddon.key.ssTimer=지름신 강림 타이머
 zombiesaddon.key.dgTimer=더블 골드 타이머
+zombiesaddon.key.ssTimer=지름신 강림 타이머
 zombiesaddon.key.carTimer=카펜터 타이머
 zombiesaddon.key.bgTimer=보너스 골드 타이머
 zombiesaddon.key.autoTimer=자동 타이머
@@ -30,7 +30,7 @@ zombiesaddon.message.failed.splitOrNew=§eZombies Addon:§c 라운드 또는 게
 
 zombiesaddon.commands.autosplits.usage=/autosplits <명령어>
 
-zombiesaddon.commands.poweruppatterns.usage=/poweruppatterns <ins|max|ss|dg|car|bg> [reset|숫자]
+zombiesaddon.commands.poweruppatterns.usage=/poweruppatterns <ins|max|dg|ss|car|bg> [reset|숫자]
 zombiesaddon.commands.poweruppatterns.success.reset=§ePowerup Patterns: %s§e의 패턴을§c 재설정§e했습니다
 zombiesaddon.commands.poweruppatterns.success.set=§ePowerup Patterns: %s§e의 패턴을 §a%s§e(으)로 설정했습니다
 
@@ -109,8 +109,8 @@ zombiesaddon.gui.updateScreen.button.continue=계속
 zombiesaddon.game.round=라운드 %s
 zombiesaddon.game.ins=§c즉시 처치
 zombiesaddon.game.max=§9탄약 충전
-zombiesaddon.game.ss=§5지름신 강림
 zombiesaddon.game.dg=§6더블 골드
+zombiesaddon.game.ss=§5지름신 강림
 zombiesaddon.game.car=§9카펜터
 zombiesaddon.game.bg=§6보너스 골드
 
