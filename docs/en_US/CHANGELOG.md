@@ -1,5 +1,12 @@
 # Change log
 
+## 4.9.2
+12-11-2026
+- Change: Player Visibility: Items held by players are now visible through semi-transparent players in Semi PV.
+- Change: HUD Editor
+  - Modified to allow more detailed settings.
+  - Added support for ZSV and SLA.
+
 ## 4.9.1
 11-22-2026
 - Bug fix: Missing translation strings
