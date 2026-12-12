@@ -55,7 +55,7 @@ object WaveDelays: Module("Wave Delays") {
             if (roundTicks >= waveTicks) {
                 if (ZAConfig.waveDelays.hidePassedWave && roundTicks > waveTicks) break
                 val str = "➤ ${ZAConfig.waveDelays.textStyle}"
-                fr.drawStringWithShadow("§5➤ ", HudManager.getWaveDelaysX(str), HudManager.getWaveDelaysY(size) + fr.FONT_HEIGHT * (size - i - 1), 0)
+                fr.drawStringWithShadow("§5➤ ", HudManager.getWaveDelaysX(str), HudManager.getWaveDelaysY(size) + fr.FONT_HEIGHT * i, 0)
                 break
             }
         }
