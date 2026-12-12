@@ -1,5 +1,9 @@
 # Change log
 
+## 4.9.3
+12-12-2026
+- Bug fix: Wave Delays: Fixed incorrect arrow position.
+
 ## 4.9.2
 12-11-2026
 - Change: Player Visibility: Items held by players are now visible through semi-transparent players in Semi PV.
