@@ -4,12 +4,11 @@ import kr.runanoise.zombiesaddon.modules.BetterZombiesLeft;
 import kr.runanoise.zombiesaddon.modules.LastWeapons;
 import net.minecraft.client.gui.GuiIngame;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.scoreboard.ScorePlayerTeam;
-import net.minecraft.scoreboard.Team;
+import net.minecraft.util.EnumChatFormatting;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(GuiIngame.class)
@@ -21,8 +20,16 @@ public abstract class MixinGuiIngame {
         ci.cancel();
     }
 
-    @Redirect(method = "renderScoreboard", at = @At(value = "INVOKE", target = "Lnet/minecraft/scoreboard/ScorePlayerTeam;formatPlayerName(Lnet/minecraft/scoreboard/Team;Ljava/lang/String;)Ljava/lang/String;"))
-    private String modifyZombiesLeftText(Team team, String string) {
-        return BetterZombiesLeft.INSTANCE.modifyFormattedName(ScorePlayerTeam.formatPlayerName(team, string));
+    @ModifyVariable(method = "renderScoreboard", at = @At(value = "STORE", ordinal = 0), ordinal = 0)
+    private String modifyWidthString(String value) {
+        int index = value.lastIndexOf(": " + EnumChatFormatting.RED);
+        if (index < 0) return value;
+
+        return BetterZombiesLeft.INSTANCE.modifyFormattedName(value.substring(0, index)) + value.substring(index);
+    }
+
+    @ModifyVariable(method = "renderScoreboard", at = @At(value = "STORE", ordinal = 1), ordinal = 0)
+    private String modifyRenderString(String value) {
+        return BetterZombiesLeft.INSTANCE.modifyFormattedName(value);
     }
 }

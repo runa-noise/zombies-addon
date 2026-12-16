@@ -43,19 +43,6 @@ object BetterZombiesLeft: Module("Better Zombies Left") {
         isWork = true
     }
 
-//    fun modifyFormattedName(formatted: String): String {
-//        if (!isEnable()) return formatted
-//        if (!isWork) return formatted
-//        if (!(formatted.withoutColor() inContains zombiesLeft)) return formatted
-//
-//        val base = when {
-//            ":" in formatted -> formatted.substringBefore(":") + ": "
-//            "：" in formatted -> formatted.substringBefore("：") + "："
-//            else -> return formatted
-//        }
-//        return "$base§a$leftOnCurrentWave§f + §c$leftAfterWave"
-//    }
-
     fun modifyFormattedName(formatted: String): String {
         if (!isEnable()) return formatted
         if (!isWork) return formatted
