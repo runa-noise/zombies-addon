@@ -1,5 +1,9 @@
 # Change log
 
+## 4.9.4
+12-16-2026
+- Change: Better Zombies Left compatibility
+
 ## 4.9.3
 12-12-2026
 - Bug fix: Wave Delays: Fixed incorrect arrow position.
